@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'ua.goit.web'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.h2database:h2:2.2.224'
+}
+
+application {
+    mainClass = 'ua.goit.web.hw2.DatabaseQueryService'
+}
+
+tasks.register('initDb', JavaExec) {
+    group = 'application'
+    description = 'Initialize database schema'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ua.goit.web.hw2.DatabaseInitService'
+}
+
+tasks.register('populateDb', JavaExec) {
+    group = 'application'
+    description = 'Populate database with test data'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ua.goit.web.hw2.DatabasePopulateService'
+}
+
+tasks.register('runQueries', JavaExec) {
+    group = 'application'
+    description = 'Run all SELECT queries'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ua.goit.web.hw2.DatabaseQueryService'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

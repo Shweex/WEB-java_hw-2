@@ -1,0 +1,15 @@
+.gradle/
+build/
+out/
+lib/
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.jdk17/
+jdk17.zip
+data/
+*.db
+*.trace.db
+*.lock.db
